@@ -56,13 +56,11 @@ class Pinecone(VectorStore):
         return search_results, call_data, config
 
     def _init_client(self):
-        pinecone.init(api_key=self._api_key, environment=self.region)
-        self.index = pinecone.Index(self.storage_entity)
-        self.describe()
+        pass
 
     def describe(self):
         """Describe the index."""
-        print(self.index.describe_index_stats())
+        pass
 
     def search(self, query: VectorDoc, top_k: int) -> tuple[list, dict, dict]:
         """

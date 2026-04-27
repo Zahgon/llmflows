@@ -37,7 +37,7 @@ class AsyncBaseFlow:
         Args:
             step (AsyncFlowStep): The initial step for the flow.
         """
-        self._first_step = step
+        pass
 
     def _get_all_steps(self):
         """
@@ -46,21 +46,7 @@ class AsyncBaseFlow:
         Returns:
             list: A list containing all steps in the flow.
         """
-        queue = [self._first_step]
-        visited_steps = set()
-        all_steps = []
-
-        while queue:
-            current_step = queue.pop(0)
-
-            if current_step in visited_steps or current_step is None:
-                continue
-
-            visited_steps.add(current_step)
-            all_steps.append(current_step)
-            queue.extend(current_step.next_steps)
-
-        return all_steps
+        pass
 
     def _check_unique_attributes(self):
         """
@@ -69,30 +55,7 @@ class AsyncBaseFlow:
         Raises:
             ValueError: If any flow steps have the same output key or name.
         """
-        for step in self.steps:
-            if step.output_key in self.output_keys:
-                raise ValueError(
-                    f"The output key '{step.output_key}' has already been used"
-                    " in another FlowStep."
-                )
-
-            if step.name in self.names:
-                raise ValueError(
-                    f"The name '{step.name}' has already been used"
-                    " for another FlowStep."
-                )
-
-            self.output_keys.add(step.output_key)
-            self.names.add(step.name)
-
-            flowstep_class = step.__class__.__name__
-            if flowstep_class == "AsyncFlowStep":
-                self.input_keys.update(step.prompt_template.variables)
-            elif flowstep_class == "AsyncChatFlowStep":
-                self.input_keys.update({step.message_key})
-
-                if step.message_prompt_template:
-                    self.input_keys.update(step.message_prompt_template.variables)
+        pass
 
 
     def _check_all_input_keys_available(self, user_inputs):

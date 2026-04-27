@@ -48,16 +48,11 @@ class VectorDoc:
         Returns:
             The embedding of the document.
         """
-        if self._embedding is not None:
-            return self._embedding
-        raise ValueError(
-            "The embedding for this VectorDoc has not been set.\nDoc Id:"
-            f" {self.doc_id}\nDoc:{self.doc}"
-        )
+        pass
 
     @embedding.setter
     def embedding(self, value):
-        self._embedding = value
+        pass
 
     @property
     def values(self) -> tuple[str, str, list, dict]:
@@ -71,9 +66,4 @@ class VectorDoc:
             Tuple[str, str, list, dict]: A tuple of the document ID, document text, 
                                          embedding, and metadata.
         """
-        if self.embedding is None:
-            raise ValueError(
-                "The embedding for this VectorDoc has not been set.\nDoc Id:"
-                f" {self.doc_id}\nDoc:{self.doc}"
-            )
-        return self.doc_id, self.doc, self.embedding, copy.deepcopy(self.metadata)
+        pass

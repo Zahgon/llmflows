@@ -50,5 +50,4 @@ class AsyncFunctionalCallback(AsyncBaseCallback):
             await self.on_end_fn(execution_info)
 
     async def on_error(self, error: Exception):
-        if self.on_error_fn:
-            await self.on_error_fn(error)
+        pass

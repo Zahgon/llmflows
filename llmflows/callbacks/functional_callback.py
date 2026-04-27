@@ -48,5 +48,4 @@ class FunctionalCallback(BaseCallback):
             self.on_end_fn(execution_info)
 
     def on_error(self, error: Exception):
-        if self.on_error_fn is not None:
-            self.on_error_fn(error)
+        pass

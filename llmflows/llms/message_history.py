@@ -70,16 +70,14 @@ class MessageHistory:
         """
         Returns the conversation history as a string.
         """
-        return "\n".join(
-            [f"{message['role']}: {message['content']}" for message in self.messages]
-        )
+        pass
 
     @property
     def messages(self):
         """
         Returns the conversation history.
         """
-        return self._messages
+        pass
 
     @messages.setter
     def messages(self, value):
@@ -96,11 +94,7 @@ class MessageHistory:
             ValueError: If the provided value is not a list or if any
             dictionary in the list is not a valid message.
         """
-        if not isinstance(value, list):
-            raise ValueError("messages must be a list of dicts")
-        for item in value:
-            self.validate_message(item)
-        self._messages = value
+        pass
 
     def add_user_message(self, message: str) -> None:
         """Adds a new user message to the conversation history."""
@@ -108,7 +102,7 @@ class MessageHistory:
 
     def add_ai_message(self, message: str) -> None:
         """Adds a new assistant message to the conversation history."""
-        self.add_message(message_str=message, role="assistant")
+        pass
 
     def add_message(self, message_str: str, role: str) -> None:
         """
@@ -168,10 +162,7 @@ class MessageHistory:
             ValueError: If the provided message does not contain the necessary fields
                 ("role" and "content").
         """
-        if {"role", "content"}.issubset(message):
-            self.validate_role(message["role"])
-            return message
-        raise ValueError("The provided message is not a valid message.")
+        pass
 
     def replace_message(self, new_message: str, new_role: str, idx: int):
         """
@@ -181,9 +172,7 @@ class MessageHistory:
             new_message (str): The new message to replace the old message with.
             idx (int): The index of the message to replace.
         """
-        message = {"role": new_role, "content": new_message}
-        self.validate_message(message)
-        self.messages[idx] = message
+        pass
 
     def remove_message(self, idx=-1):
         """

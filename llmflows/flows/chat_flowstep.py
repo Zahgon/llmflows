@@ -60,21 +60,10 @@ class ChatFlowStep(BaseFlowStep):
         self._validate_message_key()
 
     def _add_required_keys(self):
-        required_keys = {}
-        if self.message_prompt_template:
-            required_keys = {self.message_key}.union(
-                self.message_prompt_template.variables,
-            )
-
-        return required_keys
+        pass
 
     def _validate_message_key(self):
-        if self.message_prompt_template:
-            if self.message_key not in self.message_prompt_template.variables:
-                raise ValueError(
-                    "You've provided a message prompt template that doesn't contain "
-                    "the message key variable."
-                )
+        pass
 
     def generate(self, inputs: dict[str, Any]) -> tuple[Any, Any, Any]:
         if self.message_prompt_template:
